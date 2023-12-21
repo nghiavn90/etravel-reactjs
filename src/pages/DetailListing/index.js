@@ -1,7 +1,18 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { loadData } from '../../services';
 
 const DetailListing = () => {
-  return <div>DetailListing Page</div>;
+    const slugString = useParams();
+    const [product, setProduct] = useState({});
+    useEffect(() => {
+        const fetchApi = async () => {
+            const res = await loadData.product(slugString.slug);
+            setProduct(res);
+        };
+        fetchApi();
+    }, []);
+    return <></>;
 };
 
 export default DetailListing;
